@@ -11,6 +11,7 @@ import com.emergencias.services.GestorCentrosSalud;
 import java.sql.SQLOutput;
 import java.util.Scanner;
 import java.util.ArrayList;
+import com.emergencias.model.PerfilMedico;
 // Clase principal que ejecuta el sistema de gestion de emergencia.
 
 public class Main {
@@ -246,7 +247,156 @@ public class Main {
     }
 
     private static void gestionarPerfilMedico(Scanner sc, PerfilMedico perfil) {
-        // (Código anterior del perfil médico...)
+
+        int opcion;
+        do {
+            System.out.println("\n" + "=".repeat(50));
+            System.out.println("        GESTIÓN DE PERFIL MÉDICO");
+            System.out.println("=".repeat(50));
+            System.out.println("1. Ver perfil médico completo");
+            System.out.println("2. Configurar tipo de sangre");
+            System.out.println("3. Gestionar alergias");
+            System.out.println("4. Gestionar medicamentos");
+            System.out.println("5. Gestionar condiciones médicas");
+            System.out.println("6. Configurar contacto de emergencia");
+            System.out.println("7. Configurar seguro médico");
+            System.out.println("0. Volver al menú principal");
+            System.out.println("=".repeat(50));
+            System.out.print("Seleccione Opción: ");
+
+            while (!sc.hasNextInt()) {
+                System.out.println(" Entrada inválida");
+                sc.next();
+            }
+            opcion = sc.nextInt();
+            sc.nextLine(); // Limpiar buffer
+
+            switch (opcion) {
+                case 1:
+                    // Ver perfil completo
+                    perfil.mostrarPerfil();
+                    break;
+
+                case 2:
+                    // Configurar tipo de sangre
+                    System.out.print("Tipo de sangre (A+, A-, B+, B-, AB+, AB-, O+, O-): ");
+                    String tipo = sc.nextLine();
+                    perfil.setTipoSangre(tipo);
+                    System.out.println("✓ Tipo de sangre actualizado");
+                    break;
+                case 3:
+                    // Gestionar alergias
+                    gestionarLista(sc, perfil, "alergia");
+                    break;
+
+                case 4:
+                    // Gestionar medicamentos
+                    gestionarLista(sc, perfil, "medicamento");
+                    break;
+
+                case 5:
+                    // Gestionar condiciones médicas
+                    gestionarLista(sc, perfil, "condicion");
+                    break;
+                case 6:
+                    // Configurar contacto de emergencia
+                    System.out.print("Nombre del contacto de emergencia: ");
+                    String nombre = sc.nextLine();
+                    System.out.print("Teléfono del contacto: ");
+                    String telefono = sc.nextLine();
+                    perfil.setContactoEmergencia(nombre, telefono);
+                    System.out.println("✓ Contacto de emergencia actualizado");
+                    break;
+
+                case 7:
+                    // Configurar seguro médico
+                    System.out.print("Número de seguro médico: ");
+                    String seguro = sc.nextLine();
+                    perfil.setSeguroMedico(seguro);
+                    System.out.println("✓ Seguro médico actualizado");
+                    break;
+                case 0:
+                    System.out.println("← Volviendo al menú principal...");
+                    break;
+
+                default:
+                    System.out.println(" Opción incorrecta");
+            }
+            // Pausa para leer
+            if (opcion != 0 && opcion >= 1 && opcion <= 7) {
+                System.out.print("\nPresiona ENTER para continuar...");
+                sc.nextLine();
+            }
+
+        } while (opcion != 0);
     }
 
+    private static void gestionarLista(Scanner sc, PerfilMedico perfil, String tipo) {
+        System.out.println("\n" + "-".repeat(40));
+        System.out.println("Gestionar " + tipo + "s");
+        System.out.println("-".repeat(40));
+        System.out.println("1. Añadir " + tipo);
+        System.out.println("2. Eliminar " + tipo);
+        System.out.println("3. Ver lista de " + tipo + "s");
+        System.out.print("Opción: ");
+
+        int opcion = sc.nextInt();
+        sc.nextLine(); // Limpiar buffer
+
+        switch (opcion) {
+            case 1:
+                // Añadir
+                System.out.print("Nombre del/la " + tipo + ": ");
+                String item = sc.nextLine();
+
+                if (tipo.equals("alergia")) {
+                    perfil.agregarAlergia(item);
+                } else if (tipo.equals("medicamento")) {
+                    perfil.agregarMedicamento(item);
+                } else if (tipo.equals("condicion")) {
+                    perfil.agregarCondicion(item);
+                }
+                break;
+
+            case 2:
+                // Eliminar
+                System.out.print("Nombre del/la " + tipo + " a eliminar: ");
+                item = sc.nextLine();
+
+                if (tipo.equals("alergia")) {
+                    perfil.eliminarAlergia(item);
+                } else if (tipo.equals("medicamento")) {
+                    perfil.eliminarMedicamento(item);
+                } else if (tipo.equals("condicion")) {
+                    perfil.eliminarCondicion(item);
+                }
+                break;
+
+            case 3:
+                // Ver lista
+                System.out.println("\n Lista de " + tipo + "s:");
+                ArrayList<String> lista;
+
+                if (tipo.equals("alergia")) {
+                    lista = perfil.getAlergias();
+                } else if (tipo.equals("medicamento")) {
+                    lista = perfil.getMedicamentos();
+                } else {
+                    lista = perfil.getCondicionesMedicas();
+                }
+
+                if (lista.isEmpty()) {
+                    System.out.println("   No hay " + tipo + "s registradas");
+                } else {
+                    for (String s : lista) {
+                        System.out.println("  • " + s);
+                    }
+                }
+                break;
+
+            default:
+                System.out.println(" Opción incorrecta");
+        }
+
+    }
 }
