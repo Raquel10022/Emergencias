@@ -1,5 +1,5 @@
 <component name="libraryTable">
-  <library name="json" type="repository">
+  <library name="javafx-sdk-21/lib" type="repository">
     <properties maven-id="org.json:json:20231013" />
     <CLASSES>
       <root url="jar://$MAVEN_REPOSITORY$/org/json/json/20231013/json-20231013.jar!/" />

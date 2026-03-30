@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.emergencias.gui.MainViewController"
+            styleClass="root">
+
+    <!-- ==================== HEADER (Encabezado) ==================== -->
+    <top>
+        <VBox styleClass="header" spacing="10">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="🚨 SISTEMA DE EMERGENCIAS" styleClass="titulo"/>
+            <Label text="Gestión integral de emergencias médicas" styleClass="subtitulo"/>
+        </VBox>
+    </top>
+
+    <!-- ==================== CENTER (Contenido Principal) ==================== -->
+    <center>
+        <VBox spacing="15" alignment="CENTER">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- Panel de Alertas de Emergencia -->
+            <TitledPane fx:id="alertasPane"
+                        text="⚠️ ALERTAS DE EMERGENCIA"
+                        collapsible="true"
+                        styleClass="titled-pane-alerts">
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+
+                    <Button text="🆘 EMERGENCIA RÁPIDA"
+                            styleClass="btn-emergency-large"
+                            onAction="#handleEmergenciaRapida"
+                            maxWidth="Infinity"
+                            prefHeight="60"/>
+
+                    <Button text="📱 Enviar Alerta Manual"
+                            styleClass="btn-warning-large"
+                            onAction="#handleAlertaManual"
+                            maxWidth="Infinity"
+                            prefHeight="60"/>
+                </VBox>
+            </TitledPane>
+
+            <!-- Panel de Gestión -->
+            <TitledPane fx:id="gestionPane"
+                        text="🏥 GESTIÓN"
+                        collapsible="true"
+                        styleClass="titled-pane-gestion">
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+
+                    <Button text="👤 Perfil Médico"
+                            styleClass="btn-primary"
+                            onAction="#handlePerfilMedico"
+                            maxWidth="Infinity"
+                            prefHeight="45"/>
+
+                    <Button text="🏥 Centros de Salud"
+                            styleClass="btn-success"
+                            onAction="#handleCentrosSalud"
+                            maxWidth="Infinity"
+                            prefHeight="45"/>
+
+                    <Button text="📞 Registro de Llamadas"
+                            styleClass="btn-purple"
+                            onAction="#handleRegistroLlamadas"
+                            maxWidth="Infinity"
+                            prefHeight="45"/>
+
+                    <Button text="⚙️ Datos de Usuario"
+                            styleClass="btn-secondary"
+                            onAction="#handleDatosUsuario"
+                            maxWidth="Infinity"
+                            prefHeight="45"/>
+                </VBox>
+            </TitledPane>
+        </VBox>
+    </center>
+
+    <!-- ==================== FOOTER (Pie de Página) ==================== -->
+    <bottom>
+        <VBox styleClass="footer" spacing="5">
+            <padding>
+                <Insets top="10" right="15" bottom="10" left="15"/>
+            </padding>
+
+            <Label fx:id="lblStatus"
+                   text="✓ Sistema listo"
+                   styleClass="status-label"/>
+
+            <Label fx:id="lblUbicacion"
+                   text="📍 Ubicación: Cargando..."
+                   styleClass="ubicacion-label"/>
+        </VBox>
+    </bottom>
+
+</BorderPane>

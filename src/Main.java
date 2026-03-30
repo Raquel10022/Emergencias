@@ -395,7 +395,7 @@ public class Main {
                 break;
 
             default:
-                System.out.println(" Opción incorrecta");
+                System.out.println(". Opción incorrecta");
         }
 
     }
