@@ -1,0 +1,70 @@
+[
+  {
+    "id": "EMG-1776788076148",
+    "fecha": "21/04/2026",
+    "hora": "18:14:36",
+    "tipoEmergencia": "Accidente",
+    "nombreUsuario": "Usuario",
+    "telefonoUsuario": "666777888",
+    "ubicacion": {
+        "latitud": 40.5,
+        "longitud": -4.5,
+        "municipio": "Desconocido"
+    },
+    "nivelGravedad": 3,
+    "estado": "REGISTRADA",
+    "centroAsignado": "112",
+    "observaciones": ""
+},
+  {
+    "id": "EMG-1776788094230",
+    "fecha": "21/04/2026",
+    "hora": "18:14:54",
+    "tipoEmergencia": "EMERGENCIA RÁPIDA",
+    "nombreUsuario": "Usuario",
+    "telefonoUsuario": "666777888",
+    "ubicacion": {
+        "latitud": 40.5,
+        "longitud": -4.5,
+        "municipio": "Desconocido"
+    },
+    "nivelGravedad": 3,
+    "estado": "REGISTRADA",
+    "centroAsignado": "112",
+    "observaciones": ""
+},
+  {
+    "id": "EMG-1776788149569",
+    "fecha": "21/04/2026",
+    "hora": "18:15:49",
+    "tipoEmergencia": "Emergencia Médica",
+    "nombreUsuario": "Usuario",
+    "telefonoUsuario": "666777888",
+    "ubicacion": {
+        "latitud": 40.5,
+        "longitud": -4.5,
+        "municipio": "Desconocido"
+    },
+    "nivelGravedad": 3,
+    "estado": "REGISTRADA",
+    "centroAsignado": "112",
+    "observaciones": ""
+},
+  {
+    "id": "EMG-1776788284319",
+    "fecha": "21/04/2026",
+    "hora": "18:18:04",
+    "tipoEmergencia": "Emergencia Médica",
+    "nombreUsuario": "Usuario",
+    "telefonoUsuario": "666777888",
+    "ubicacion": {
+        "latitud": 40.5,
+        "longitud": -4.5,
+        "municipio": "Desconocido"
+    },
+    "nivelGravedad": 3,
+    "estado": "REGISTRADA",
+    "centroAsignado": "112",
+    "observaciones": ""
+}
+]

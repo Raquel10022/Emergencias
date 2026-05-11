@@ -11,7 +11,7 @@ import javafx.geometry.Pos;
 import com.emergencias.Alert.AlertSender;
 import com.emergencias.model.*;
 import com.emergencias.services.GestorCentrosSalud;
-//import com.emergencias.services.GestorRegistroLlamadas;
+import com.emergencias.services.GestorRegistroLlamadas;
 
 /**
  * Controlador de la vista principal
@@ -346,37 +346,37 @@ public class MainViewController {
         txtRegistros.setStyle("-fx-font-family: 'Consolas', monospace; " +
                 "-fx-font-size: 12px;");
 
-        //GestorRegistroLlamadas gestor = alertSender.getGestorRegistro();
+        GestorRegistroLlamadas gestor = alertSender.getGestorRegistro();
 
         StringBuilder sb = new StringBuilder();
         sb.append("═══════════════════════════════════════════════════════════\n");
         sb.append("           📞 REGISTRO DE LLAMADAS DE EMERGENCIA\n");
         sb.append("═══════════════════════════════════════════════════════════\n\n");
-        //sb.append("Total de llamadas registradas: ").append(gestor.getTotalRegistros()).append("\n\n");
+        sb.append("Total de llamadas registradas: ").append(gestor.getTotalRegistros()).append("\n\n");
 
-        //if (gestor.getTotalRegistros() == 0) {
-            //sb.append("⚠️ No hay llamadas registradas todavía.\n");
-           //sb.append("\nCuando envíes una alerta, se guardará aquí automáticamente.\n");
-        //} else {
-            //for (var registro : gestor.getRegistros()) {
-                //sb.append("───────────────────────────────────────────────────────────\n");
-                //sb.append(registro.toString()).append("\n");
-            //}
-            //sb.append("═══════════════════════════════════════════════════════════\n");
-        //}
+        if (gestor.getTotalRegistros() == 0) {
+            sb.append("⚠️ No hay llamadas registradas todavía.\n");
+           sb.append("\nCuando envíes una alerta, se guardará aquí automáticamente.\n");
+        } else {
+            for (var registro : gestor.getRegistros()) {
+                sb.append("───────────────────────────────────────────────────────────\n");
+                sb.append(registro.toString()).append("\n");
+            }
+            sb.append("═══════════════════════════════════════════════════════════\n");
+        }
 
-        //txtRegistros.setText(sb.toString());
+        txtRegistros.setText(sb.toString());
 
-        //Button btnCerrar = new Button("Cerrar");
-        //btnCerrar.setStyle("-fx-background-color: #607D8B; -fx-text-fill: white; " +
-                //"-fx-font-weight: bold; -fx-padding: 10px 20px;");
-        //btnCerrar.setOnAction(e -> dialog.close());
+        Button btnCerrar = new Button("Cerrar");
+        btnCerrar.setStyle("-fx-background-color: #607D8B; -fx-text-fill: white; " +
+                "-fx-font-weight: bold; -fx-padding: 10px 20px;");
+        btnCerrar.setOnAction(e -> dialog.close());
 
-        //layout.getChildren().addAll(lblTitulo, txtRegistros, btnCerrar);
+        layout.getChildren().addAll(lblTitulo, txtRegistros, btnCerrar);
 
-        //javafx.scene.Scene scene = new javafx.scene.Scene(layout, 750, 550);
-        //dialog.setScene(scene);
-        //dialog.show();
+        javafx.scene.Scene scene = new javafx.scene.Scene(layout, 750, 550);
+        dialog.setScene(scene);
+        dialog.show();
     }
 
     /**
